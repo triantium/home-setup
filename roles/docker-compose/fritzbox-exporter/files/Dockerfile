@@ -9,7 +9,7 @@ WORKDIR /app
 #COPY metrics.json metrics-lua.json /app/
 
 # Runtime Image
-FROM alpine:3.24 as runtime-image
+FROM alpine:3.25 as runtime-image
 
 ARG REPO=sberk42/fritzbox_exporter
 
