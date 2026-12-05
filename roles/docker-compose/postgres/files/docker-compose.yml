@@ -42,7 +42,7 @@ services:
       start_period: 15s
 
   pgbackups:
-    image: prodrigestivill/postgres-backup-local:18-alpine
+    image: prodrigestivill/postgres-backup-local:19-alpine
     restart: always
     volumes:
       - postgres_pgbackups:/backups
