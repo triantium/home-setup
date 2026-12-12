@@ -1,6 +1,6 @@
 services:
   miniflux-digest:
-    image: ghcr.io/eleith/miniflux-digest:1.1.7
+    image: ghcr.io/eleith/miniflux-digest:1.3.0
     container_name: miniflux-digest
     restart: unless-stopped
     ports:
