@@ -15,10 +15,10 @@
     - pi
     - netcup
   roles:
+    - role: vector
     - role: common-setup
     - role: geerlingguy.pip
     - role: geerlingguy.docker
-    - role: vector
 
 
 - hosts: localhost
