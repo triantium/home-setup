@@ -23,6 +23,8 @@
     types: deb
     uris: https://apt.vector.dev
     suites: stable
+    allow_insecure: true
+    trusted: true
     components:
       - vector-0
     signed_by: /etc/apt/keyrings/datadog-archive-keyring.asc
