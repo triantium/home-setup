@@ -25,20 +25,20 @@ services:
         - /etc/localtime:/etc/localtime:ro
     ports:
         - 10300:10300
-  mcp:
-    image: ghcr.io/homeassistant-ai/ha-mcp:9.5.0
-    container_name: mcp
-    restart: always
-    environment:
-      HOMEASSISTANT_URL: http://homeassistant:8123
-    volumes:
-      - ./ha-mcp-data:/home/mcpuser/.ha-mcp
-    command:
-      - ha-mcp-web
-    env_file:
-      - .env
-    ports:
-      - 8086:8086
+#  mcp:
+#    image: ghcr.io/homeassistant-ai/ha-mcp:9.5.0
+#    container_name: mcp
+#    restart: always
+#    environment:
+#      HOMEASSISTANT_URL: http://homeassistant:8123
+#    volumes:
+#      - ./ha-mcp-data:/home/mcpuser/.ha-mcp
+#    command:
+#      - ha-mcp-web
+#    env_file:
+#      - .env
+#    ports:
+#      - 8086:8086
   autorestic:
     image: pascaliske/autorestic:latest
     restart: always
