@@ -7,6 +7,9 @@
     - "/opt/{{domain}}/home-assistant/whisper-data"
     - "/opt/{{domain}}/home-assistant/autorestic"
     - "/opt/{{domain}}/home-assistant/autorestic/cron"
+    - "/opt/{{domain}}/home-assistant/ha-mcp-data"
+
+
 
 - name: Template Autorestic Config
   ansible.builtin.template:
@@ -25,6 +28,12 @@
     src: "{{ shared_templates_dir }}/autorestic/start_cron.sh"
     dest: "/opt/{{domain}}/home-assistant/autorestic/cron/start_cron.sh"
   register: autorestic_start_cron_template
+
+- name: Template Env
+  ansible.builtin.template:
+    src: env.j2
+    dest: /opt/{{domain}}/home-assistant/.env
+  register: env_template
 
 - name: Copy docker-compose.yml to target host
   ansible.builtin.copy:
