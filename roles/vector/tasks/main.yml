@@ -4,6 +4,7 @@
       - gnupg
       - curl
     state: present
+    lock_timeout: 300
 
 - name: Create apt keyrings directory
   file:
@@ -11,11 +12,38 @@
     state: directory
     mode: '0755'
 
-- name: Download Vector (Datadog) apt signing key
-  get_url:
-    url: https://keys.datadoghq.com/DATADOG_APT_KEY_CURRENT.public
-    dest: /etc/apt/keyrings/datadog-archive-keyring.asc
+- name: Remove stale Vector apt sources and keyrings
+  file:
+    path: "{{ item }}"
+    state: absent
+  loop:
+    - /etc/apt/sources.list.d/apt_vector_dev.list
+    - /etc/apt/sources.list.d/vector.list
+    - /etc/apt/sources.list.d/vector.sources
+    - /etc/apt/keyrings/datadog-archive-keyring.asc
+    - /etc/apt/keyrings/datadog-archive-keyring.gpg
+    - /usr/share/keyrings/datadog-archive-keyring.gpg
+
+- name: Create empty Vector apt signing keyring
+  file:
+    path: /etc/apt/keyrings/datadog-archive-keyring.gpg
+    state: touch
     mode: '0644'
+
+#- name: Import Vector apt signing keys
+#  shell: |
+#    curl -fsSL "https://keys.datadoghq.com/{{ item }}" \
+#      | gpg --no-default-keyring \
+#            --keyring /etc/apt/keyrings/datadog-archive-keyring.gpg \
+#            --import --batch
+#    chmod 0644 /etc/apt/keyrings/datadog-archive-keyring.gpg
+#  loop:
+#    - DATADOG_APT_KEY_CURRENT.public
+#    - DATADOG_APT_KEY_06462314.public
+#    - DATADOG_APT_KEY_C0962C7D.public
+#    - DATADOG_APT_KEY_F14F620E.public
+#    - DATADOG_APT_KEY_382E94DE.public
+#  changed_when: false
 
 - name: Add Vector apt repository
   deb822_repository:
@@ -23,97 +51,24 @@
     types: deb
     uris: https://apt.vector.dev
     suites: stable
-    allow_insecure: true
-    trusted: true
     components:
       - vector-0
-    signed_by: /etc/apt/keyrings/datadog-archive-keyring.asc
-    state: present
-
-- name: Remove legacy Vector apt source and keyring
-  file:
-    path: "{{ item }}"
+    signed_by: /etc/apt/keyrings/datadog-archive-keyring.gpg
     state: absent
-  loop:
-    - /etc/apt/sources.list.d/apt_vector_dev.list
-    - /usr/share/keyrings/datadog-archive-keyring.gpg
+    allow_insecure: true
+    trusted: true
 
-- name: Install Vector
-  apt:
-    name: vector
-    state: present
-    update_cache: true
+#- name: Remove legacy Vector apt source and keyring
+#  file:
+#    path: "{{ item }}"
+#    state: absent
+#  loop:
+#    - /etc/apt/sources.list.d/apt_vector_dev.list
+#    - /usr/share/keyrings/datadog-archive-keyring.gpg
 
-- name: Add vector user to docker group
-  user:
-    name: vector
-    groups: docker
-    append: true
-
-- name: Add vector user to systemd-journal
-  user:
-    name: vector
-    groups: systemd-journal
-    append: true
-
-- name: Fix Vector data directory ownership
-  file:
-    path: /var/lib/vector
-    state: directory
-    owner: vector
-    group: vector
-    recurse: true
-
-- name: Check if journalctl is available
-  stat:
-    path: /usr/bin/journalctl
-  register: journalctl_binary
-
-- name: Set journald_installed fact
-  set_fact:
-    journald_installed: "{{ journalctl_binary.stat.exists }}"
-
-- name: Check if rsyslog is installed
-  stat:
-    path: /lib/systemd/system/rsyslog.service
-  register: rsyslog_service
-
-- name: Set rsyslog_installed fact
-  set_fact:
-    rsyslog_installed: "{{ rsyslog_service.stat.exists }}"
-
-- name: Copy rsyslog forwarding config
-  copy:
-    src: rsyslog.d/90-vector.conf
-    dest: /etc/rsyslog.d/90-vector.conf
-  when: rsyslog_installed
-  register: rsyslog_config
-
-- name: Configure Vector
-  template:
-    src: vector.yaml.j2
-    dest: /etc/vector/vector.yaml
-  register: vector_config
-
-- name: Validate Vector configuration
-  command: vector validate
-  register: vector_validate
-
-- name: Enable and start Vector
-  systemd:
-    name: vector
-    enabled: true
-    state: started
-    daemon_reload: true
-
-- name: Restart Vector on config change
-  when: vector_config.changed
-  systemd:
-    name: vector
-    state: restarted
-
-- name: Restart rsyslog on config change
-  when: rsyslog_installed and (rsyslog_config | default({})).changed
-  systemd:
-    name: rsyslog
-    state: restarted
+#- name: Install Vector
+#  apt:
+#    name: vector
+#    state: present
+#    update_cache: true
+#    lock_timeout: 300
