@@ -129,16 +129,16 @@ Gesamt: 92 Einträge (76 geladen, 16 nicht geladen).
 | `threshold` | Trockner | loaded | user |  | ja | nein | 0 |
 | `threshold` | Waschmaschine Keller | loaded | user |  | ja | nein | 0 |
 | `threshold` | Waschmaschine OG | loaded | user |  | ja | nein | 0 |
-| `tplink` | 74DD C200 (192.168.19.65) | not_loaded | ignore |  | nein | nein | 0 |
-| `tplink` | Gefriertruhe P115 | loaded | integration_discovery |  | nein | ja | 0 |
-| `tplink` | Raumluftentfeuchter P115 | loaded | user |  | nein | ja | 0 |
-| `tplink` | SB-Desk-01 P115 | loaded | integration_discovery |  | nein | ja | 0 |
-| `tplink` | SP-Desk-00 P115 | loaded | integration_discovery |  | nein | ja | 0 |
-| `tplink` | SP-Prusa P115 | loaded | integration_discovery |  | nein | ja | 0 |
-| `tplink` | TP-Server P115 | loaded | integration_discovery |  | nein | ja | 0 |
-| `tplink` | TP-Trockner P115 | loaded | integration_discovery |  | nein | ja | 0 |
-| `tplink` | TP-Waschmaschine P115 | loaded | integration_discovery |  | nein | ja | 0 |
-| `tplink` | TP-Waschmaschine-OG P115 | loaded | integration_discovery |  | nein | ja | 0 |
+| `tplink` | Tapo C200 (TP-Link) | not_loaded | ignore |  | nein | nein | 0 |
+| `tplink` | Gefriertruhe | loaded | integration_discovery |  | nein | ja | 0 |
+| `tplink` | Raumluftentfeuchter | loaded | user |  | nein | ja | 0 |
+| `tplink` | Steckdose Schreibtisch 2 | loaded | integration_discovery |  | nein | ja | 0 |
+| `tplink` | Steckdose Schreibtisch 1 | loaded | integration_discovery |  | nein | ja | 0 |
+| `tplink` | 3D-Drucker | loaded | integration_discovery |  | nein | ja | 0 |
+| `tplink` | Server | loaded | integration_discovery |  | nein | ja | 0 |
+| `tplink` | Trockner | loaded | integration_discovery |  | nein | ja | 0 |
+| `tplink` | Waschmaschine Keller | loaded | integration_discovery |  | nein | ja | 0 |
+| `tplink` | Waschmaschine Bad | loaded | integration_discovery |  | nein | ja | 0 |
 | `tuya` | tuya | not_loaded | ignore |  | nein | nein | 0 |
 | `upnp` | InternetGatewayDeviceV2 - rainbowBridge | loaded | ssdp |  | ja | nein | 0 |
 | `upnp` | rainbowBridge | not_loaded | ignore |  | nein | nein | 0 |
@@ -147,15 +147,15 @@ Gesamt: 92 Einträge (76 geladen, 16 nicht geladen).
 | `waze_travel_time` | 46-1 ins Feuerwehrhaus | loaded | user |  | ja | ja | 0 |
 | `waze_travel_time` | Manuel ins Feuerwehrhaus | loaded | user |  | ja | ja | 0 |
 | `waze_travel_time` | Manuel nach Hause | loaded | user |  | ja | ja | 0 |
-| `wiz` | WiZ RGBW Tunable 228064 | loaded | integration_discovery |  | nein | ja | 0 |
-| `wiz` | WiZ RGBW Tunable 22832C | loaded | dhcp |  | nein | ja | 0 |
-| `wiz` | WiZ RGBW Tunable 22FFEC | loaded | dhcp |  | nein | ja | 0 |
-| `wiz` | WiZ RGBW Tunable 23011C | loaded | integration_discovery |  | nein | ja | 0 |
-| `wiz` | WiZ RGBW Tunable EF0594 | loaded | dhcp |  | nein | ja | 0 |
-| `wiz` | WiZ RGBW Tunable EF0718 | loaded | integration_discovery |  | nein | ja | 0 |
-| `wiz` | WiZ RGBW Tunable EF30C2 | loaded | dhcp |  | nein | ja | 0 |
-| `wiz` | WiZ RGBWW Tunable C481C6 | loaded | dhcp |  | nein | ja | 0 |
-| `wiz` | WiZ RGBWW Tunable D1A407 | loaded | integration_discovery |  | nein | ja | 0 |
+| `wiz` | Idas Zimmer Lampe 1 | loaded | integration_discovery |  | nein | ja | 0 |
+| `wiz` | Idas Zimmer Lampe 2 | loaded | dhcp |  | nein | ja | 0 |
+| `wiz` | Idas Zimmer Lampe 3 | loaded | dhcp |  | nein | ja | 0 |
+| `wiz` | Idas Zimmer Lampe 4 | loaded | integration_discovery |  | nein | ja | 0 |
+| `wiz` | Gang Lampe 2 | loaded | dhcp |  | nein | ja | 0 |
+| `wiz` | Arbeitszimmer Lampe | loaded | integration_discovery |  | nein | ja | 0 |
+| `wiz` | Gang Lampe 1 | loaded | dhcp |  | nein | ja | 0 |
+| `wiz` | Schlafzimmer Nachttischlampe Manuela | loaded | dhcp |  | nein | ja | 0 |
+| `wiz` | Schlafzimmer Nachttischlampe Manuel | loaded | integration_discovery |  | nein | ja | 0 |
 | `wyoming` | faster-whisper | loaded | user |  | nein | ja | 0 |
 | `xsense` | XSense Account homeautomation@triantium.de | loaded | user |  | ja | ja | 0 |
 

@@ -69,4 +69,4 @@ Abgedeckte Bereiche (Obergeschoss): Lena, Schlafzimmer, Balkon, Wohnen/Essen, BÃ
 
 ### Bekannte Zuordnung
 
-- Schlafzimmer-Hauptlicht: `light.schlafzimmer_licht` (Govee, im Grundriss an der Position der ehemaligen `light.h60a1` platziert, da `light.h60a1` nicht in der State-Machine vorhanden war).
+- Schlafzimmer-Hauptlicht: `light.schlafzimmer_deckenleuchte` (Govee, im Grundriss an der Position der ehemaligen `light.h60a1` platziert, da `light.h60a1` nicht in der State-Machine vorhanden war).

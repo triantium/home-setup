@@ -10,6 +10,20 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 > Integrationen/Automationen/Bereiche: [Home-Assistant-Inventar.md](./Home-Assistant-Inventar.md)
 > Floorplan-Dashboard: [Home-Assistant-Floorplan.md](./Home-Assistant-Floorplan.md)
 
+## Namensbereinigung 2026-12-16
+
+| Kategorie | Vorher (Beispiel) | Jetzt (Beispiel) |
+|---|---|---|
+| MAC-/Modellnamen | `light.wiz_rgbw_tunable_22832c`, `device_tracker.p115_4` | `light.idas_zimmer_lampe_2`, `device_tracker.waschmaschine_bad_netzwerk` |
+| Generische Lichtnamen | `light.deckenleuchte`, `light.klo`, `light.lena` | `light.bad_deckenleuchte`, `light.toilette_deckenleuchte`, `light.lenas_zimmer_deckenleuchte` |
+| FRITZ!DECT-Tastensperren | vertauschte Anzeigenamen (`am Gerät` zeigte `über UI`) | raumbezogene, korrekt zugeordnete Anzeigenamen |
+| Doppelte Geräte | `device_tracker.c200`, `device_tracker.wiz_ef0718` | `device_tracker.tapo_c200_netzwerk`, `device_tracker.arbeitszimmer_lampe_netzwerk` |
+
+Aktualisierte Verbraucher: `automation.divera_alarm_light_on`, `automation.buro_verlassen`,
+`scene.arbeitsstart`, `scene.gang_licht_aus`, `scene.gang_nacht`, `scene.gang_standard`,
+die Light-Gruppen `Bedroom Lights` / `Hallway Lights` sowie das Dashboard `floorplan-og`.
+Die Integrationstitel der betroffenen WiZ-/TP-Link-Geräte wurden ebenfalls bereinigt.
+
 ## Übersicht nach Domain
 
 | Domain | Anzahl |
@@ -112,8 +126,8 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 | `binary_sensor.anwesenheitssensor_d2_bewegung` | Anwesenheitsensor Bewegung | on | Gang |
 | `binary_sensor.arbeitszimmer_offenes_fenster_erkannt` | Heizkörper Offenes Fenster erkannt | off | Büro |
 | `binary_sensor.arbeitszimmer_sommermodus` | Heizkörper Sommermodus | off | Büro |
-| `binary_sensor.arbeitszimmer_tastensperre_am_gerat` | Heizkörper Tastensperre über UI | on | Büro |
-| `binary_sensor.arbeitszimmer_tastensperre_uber_ui` | Heizkörper Tastensperre am Gerät | on | Büro |
+| `binary_sensor.arbeitszimmer_tastensperre_am_gerat` | Heizkörper Arbeitszimmer Tastensperre am Gerät | on | Büro |
+| `binary_sensor.arbeitszimmer_tastensperre_uber_ui` | Heizkörper Arbeitszimmer Tastensperre über UI | on | Büro |
 | `binary_sensor.arbeitszimmer_urlaubsmodus` | Heizkörper Urlaubsmodus | off | Büro |
 | `binary_sensor.avia_neuburger_strasse_9_status` | AVIA XPress Neuburger Straße 9 Status | on | Car |
 | `binary_sensor.backofen_fernstart` | Backofen Fernstart | on | Küche |
@@ -124,8 +138,8 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 | `binary_sensor.bad_fenstersensor_alarm` | Fenster Alarm | off | Bad |
 | `binary_sensor.bad_offenes_fenster_erkannt` | Heizkörper Offenes Fenster erkannt | off | Bad |
 | `binary_sensor.bad_sommermodus` | Heizkörper Sommermodus | off | Bad |
-| `binary_sensor.bad_tastensperre_am_gerat` | Heizkörper Tastensperre über UI | on | Bad |
-| `binary_sensor.bad_tastensperre_uber_ui` | Heizkörper Tastensperre am Gerät | on | Bad |
+| `binary_sensor.bad_tastensperre_am_gerat` | Heizkörper Bad Tastensperre am Gerät | on | Bad |
+| `binary_sensor.bad_tastensperre_uber_ui` | Heizkörper Bad Tastensperre über UI | on | Bad |
 | `binary_sensor.bad_urlaubsmodus` | Heizkörper Urlaubsmodus | off | Bad |
 | `binary_sensor.bad_waschmaschine_cloud_verbindung` | Waschmaschine Cloud-Verbindung | on | Bad |
 | `binary_sensor.bad_waschmaschine_uberladen` | Waschmaschine Überladen | off | Bad |
@@ -152,14 +166,14 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 | `binary_sensor.ffw_bertoldsheim_aktiver_alarm` | FFW Bertoldsheim Aktiver Alarm | off |  |
 | `binary_sensor.freie_ortlfinger_str_1a_status` | Freie Ortlfinger Str.  1a Status | on | Car |
 | `binary_sensor.freie_tankstelle_bottcher_neuburger_str_22_status` | Freie Tankstelle Böttcher Neuburger Str.  22 Status | on | Car |
-| `binary_sensor.fritz_dect_302_10_tastensperre_am_gerat` | Heizkörper Tastensperre über UI | on | Idas Zimmer |
-| `binary_sensor.fritz_dect_302_10_tastensperre_uber_ui` | Heizkörper Tastensperre am Gerät | on | Idas Zimmer |
-| `binary_sensor.fritz_dect_302_7_tastensperre_am_gerat` | Heizkörper rechts Tastensperre über UI | on | Schlafzimmer |
-| `binary_sensor.fritz_dect_302_7_tastensperre_uber_ui` | Heizkörper rechts Tastensperre am Gerät | on | Schlafzimmer |
-| `binary_sensor.fritz_dect_302_8_tastensperre_am_gerat` | Heizkörper links Tastensperre über UI | on | Schlafzimmer |
-| `binary_sensor.fritz_dect_302_8_tastensperre_uber_ui` | Heizkörper links Tastensperre am Gerät | on | Schlafzimmer |
-| `binary_sensor.fritz_dect_302_9_tastensperre_am_gerat` | Heizkörper Tastensperre über UI | on | Lenas Zimmer |
-| `binary_sensor.fritz_dect_302_9_tastensperre_uber_ui` | Heizkörper Tastensperre am Gerät | on | Lenas Zimmer |
+| `binary_sensor.fritz_dect_302_10_tastensperre_am_gerat` | Heizkörper Idas Zimmer Tastensperre am Gerät | on | Idas Zimmer |
+| `binary_sensor.fritz_dect_302_10_tastensperre_uber_ui` | Heizkörper Idas Zimmer Tastensperre über UI | on | Idas Zimmer |
+| `binary_sensor.fritz_dect_302_7_tastensperre_am_gerat` | Heizkörper rechts Schlafzimmer Tastensperre am Gerät | on | Schlafzimmer |
+| `binary_sensor.fritz_dect_302_7_tastensperre_uber_ui` | Heizkörper rechts Schlafzimmer Tastensperre über UI | on | Schlafzimmer |
+| `binary_sensor.fritz_dect_302_8_tastensperre_am_gerat` | Heizkörper links Schlafzimmer Tastensperre am Gerät | on | Schlafzimmer |
+| `binary_sensor.fritz_dect_302_8_tastensperre_uber_ui` | Heizkörper links Schlafzimmer Tastensperre über UI | on | Schlafzimmer |
+| `binary_sensor.fritz_dect_302_9_tastensperre_am_gerat` | Heizkörper Lenas Zimmer Tastensperre am Gerät | on | Lenas Zimmer |
+| `binary_sensor.fritz_dect_302_9_tastensperre_uber_ui` | Heizkörper Lenas Zimmer Tastensperre über UI | on | Lenas Zimmer |
 | `binary_sensor.fritz_dect_350_13_alarm` | Fenster Alarm | off | Schlafzimmer |
 | `binary_sensor.fritz_dect_350_14_alarm` | Fenster Alarm | off | Lenas Zimmer |
 | `binary_sensor.gang_basisstation_alarm_drill_active` | Basisstation Alarmübung aktiv | off | Gang |
@@ -210,10 +224,10 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 | `binary_sensor.schlafzimmer_rechts_sommermodus` | Heizkörper rechts Sommermodus | off | Schlafzimmer |
 | `binary_sensor.schlafzimmer_rechts_urlaubsmodus` | Heizkörper rechts Urlaubsmodus | off | Schlafzimmer |
 | `binary_sensor.schlafzimmer_sommermodus` | Heizkörper Sommermodus | off | Schlafzimmer |
-| `binary_sensor.schlafzimmer_tastensperre_am_gerat` | Heizkörper Tastensperre über UI | on | Schlachtraum |
-| `binary_sensor.schlafzimmer_tastensperre_am_gerat_2` | Heizkörper Tastensperre über UI | on | Schlafzimmer |
-| `binary_sensor.schlafzimmer_tastensperre_uber_ui` | Heizkörper Tastensperre am Gerät | on | Schlachtraum |
-| `binary_sensor.schlafzimmer_tastensperre_uber_ui_2` | Heizkörper Tastensperre am Gerät | on | Schlafzimmer |
+| `binary_sensor.schlafzimmer_tastensperre_am_gerat` | Heizkörper Schlafzimmer 1 Tastensperre am Gerät | on | Schlachtraum |
+| `binary_sensor.schlafzimmer_tastensperre_am_gerat_2` | Heizkörper Schlafzimmer 2 Tastensperre am Gerät | on | Schlafzimmer |
+| `binary_sensor.schlafzimmer_tastensperre_uber_ui` | Heizkörper Schlafzimmer 1 Tastensperre über UI | on | Schlachtraum |
+| `binary_sensor.schlafzimmer_tastensperre_uber_ui_2` | Heizkörper Schlafzimmer 2 Tastensperre über UI | on | Schlafzimmer |
 | `binary_sensor.schlafzimmer_urlaubsmodus` | Heizkörper Urlaubsmodus | off | Schlafzimmer |
 | `binary_sensor.shell_neuhofweg_status` | Shell Neuhofweg  Status | on | Car |
 | `binary_sensor.smoke_alarm_sbs501399fcb4_00000003_battery_status` | Smoke Alarm(SBS501399FCB4_00000003) Battery Status | off |  |
@@ -260,8 +274,8 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 | `binary_sensor.wassermelder_kuche_rauch` | Wassermelder Alarmstatus | off | Küche |
 | `binary_sensor.wassermelder_mute_status` | Wassermelder Gerät stummgeschaltet | off | Bad |
 | `binary_sensor.wassermelder_rauch` | Wassermelder Alarmstatus | off | Bad |
-| `binary_sensor.wiz_rgbw_tunable_ef0594_belegung` | Licht Gang 2 Belegung | on | Gang |
-| `binary_sensor.wiz_rgbw_tunable_ef30c2_belegung` | Licht Gang 1 Belegung | on | Gang |
+| `binary_sensor.gang_lampe_2_belegung` | Gang Lampe 2 Belegung | on | Gang |
+| `binary_sensor.gang_lampe_1_belegung` | Gang Lampe 1 Belegung | on | Gang |
 | `binary_sensor.workshop_rm_treppenhaus_is_life_end` | Rauchmelder Ende der Lebensdauer | off | Dachgeschoss |
 
 ## button (46)
@@ -378,7 +392,7 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 | `device_tracker.balder` | anthias-00 | unavailable |  |
 | `device_tracker.berserker` | berserker | home |  |
 | `device_tracker.berserker_3` | berserker | home | Büro |
-| `device_tracker.c200` | Tapo-C200 | unavailable | Outdoor |
+| `device_tracker.tapo_c200_netzwerk` | Tapo C200 (Netzwerk) | unavailable | Outdoor |
 | `device_tracker.chromecast` | Chromecast | unavailable |  |
 | `device_tracker.cmf_by_nothing_phone_2_pro` | nothing-for-triantium | not_home |  |
 | `device_tracker.drucker_keller` | drucker-keller | home |  |
@@ -412,17 +426,17 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 | `device_tracker.minint_c864t62` | minint-c864t62 ODIN | unavailable |  |
 | `device_tracker.nas` | nas | home |  |
 | `device_tracker.nbtm` | NBTM | unavailable |  |
-| `device_tracker.nomi_ipc_s21fe` | NOMI-IPC-S21FE-7F85 | home | Stall |
+| `device_tracker.stall_kamera_netzwerk` | Stall Kamera (Netzwerk) | home | Stall |
 | `device_tracker.nothing` | nothing | home |  |
 | `device_tracker.octopi` | octopi | unavailable |  |
-| `device_tracker.p115` | P115 | home |  |
-| `device_tracker.p115_2` | P115 | home |  |
-| `device_tracker.p115_3` | P115 | home | Büro |
-| `device_tracker.p115_4` | P115 | home |  |
-| `device_tracker.p115_5` | P115 | home | Büro |
-| `device_tracker.p115_6` | P115 | home | Büro |
-| `device_tracker.p115_7` | P115 | home |  |
-| `device_tracker.p115_8` | Gefriertruhe | home | Speiß |
+| `device_tracker.waschmaschine_keller_netzwerk` | Waschmaschine Keller (Netzwerk) | home |  |
+| `device_tracker.trockner_netzwerk` | Trockner (Netzwerk) | home |  |
+| `device_tracker.server_netzwerk` | Server (Netzwerk) | home | Büro |
+| `device_tracker.waschmaschine_bad_netzwerk` | Waschmaschine Bad (Netzwerk) | home |  |
+| `device_tracker.steckdose_schreibtisch_1_netzwerk` | Steckdose Schreibtisch 1 (Netzwerk) | home | Büro |
+| `device_tracker.steckdose_schreibtisch_2_netzwerk` | Steckdose Schreibtisch 2 (Netzwerk) | home | Büro |
+| `device_tracker.druck_3d_netzwerk` | 3D-Drucker (Netzwerk) | home |  |
+| `device_tracker.gefriertruhe_netzwerk` | Gefriertruhe (Netzwerk) | home | Speiß |
 | `device_tracker.pc_192_168_19_106` | iPhone | not_home |  |
 | `device_tracker.pc_50_e6_36_ec_04_cb` | PC-50-E6-36-EC-04-CB fritz.powerline | unavailable |  |
 | `device_tracker.prusa_tapo_smart_plug` | Prusa TP-Prusa | unavailable |  |
@@ -436,18 +450,18 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 | `device_tracker.stromversorgung_schreibtisch` | Stromversorgung Schreibtisch | home | Wohnzimmer |
 | `device_tracker.tablet_manuel` | U11 | home |  |
 | `device_tracker.tl_sg605e` | TL-SG605E | home |  |
-| `device_tracker.tp_schreibtisch` | Außenbeleuchtung tp-schreibtisch | unavailable | Outdoor |
+| `device_tracker.aussenbeleuchtung_netzwerk` | Außenbeleuchtung Netzwerk | unavailable | Outdoor |
 | `device_tracker.tv_grundig` | tv-grundig tv-grundig | unavailable |  |
 | `device_tracker.u11` | U12 | not_home |  |
 | `device_tracker.velux_gateway` | VELUX-Gateway | home |  |
 | `device_tracker.wd114` | sa180 | home |  |
-| `device_tracker.wiz_228064` | wiz-228064 | not_home | Schlafzimmer |
-| `device_tracker.wiz_22832c` | wiz-22832c | not_home | Schlafzimmer |
-| `device_tracker.wiz_22ffec` | wiz-22ffec | not_home | Schlafzimmer |
-| `device_tracker.wiz_23011c` | wiz-23011c | not_home | Schlafzimmer |
-| `device_tracker.wiz_c481c6` | Nachtisch Manuela | home | Schlafzimmer |
-| `device_tracker.wiz_d1a407` | Nachttisch Manuel | home | Schlafzimmer |
-| `device_tracker.wiz_ef0718` | wiz-ef0718 | not_home |  |
+| `device_tracker.idas_zimmer_lampe_1_netzwerk` | Idas Zimmer Lampe 1 (Netzwerk) | not_home | Schlafzimmer |
+| `device_tracker.idas_zimmer_lampe_2_netzwerk` | Idas Zimmer Lampe 2 (Netzwerk) | not_home | Schlafzimmer |
+| `device_tracker.idas_zimmer_lampe_3_netzwerk` | Idas Zimmer Lampe 3 (Netzwerk) | not_home | Schlafzimmer |
+| `device_tracker.idas_zimmer_lampe_4_netzwerk` | Idas Zimmer Lampe 4 (Netzwerk) | not_home | Schlafzimmer |
+| `device_tracker.schlafzimmer_nachttischlampe_manuela_netzwerk` | Schlafzimmer Nachttischlampe Manuela (Netzwerk) | home | Schlafzimmer |
+| `device_tracker.schlafzimmer_nachttischlampe_manuel_netzwerk` | Schlafzimmer Nachttischlampe Manuel (Netzwerk) | home | Schlafzimmer |
+| `device_tracker.arbeitszimmer_lampe_netzwerk` | Arbeitszimmer Lampe (Netzwerk) | not_home |  |
 
 ## event (3)
 
@@ -482,25 +496,25 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 | Entity-ID | Name | Status | Bereich |
 |---|---|---|---|
 | `light.bedroom_lights` | Ida | unavailable | Idas Zimmer |
-| `light.deckenleuchte` | Licht | unavailable | Bad |
+| `light.bad_deckenleuchte` | Bad Deckenleuchte | unavailable | Bad |
 | `light.essbereich` | Essbereich | on | Wohnzimmer |
 | `light.h6810` | Lichterkette | unavailable | Balkon |
 | `light.hallway_lights` | Gang Lichter | on | Gang |
 | `light.home_assistant_voice_0992e1_led_ring` | Home Assistant Voice 0992e1 LED Ring | off | Gang |
-| `light.idas_zimmer_wiz_rgbw_tunable_228064_br_1` | WiZ RGBW Tunable 228064 BR 1 | unavailable | Idas Zimmer |
-| `light.klo` | Licht | unavailable | Toilette |
+| `light.idas_zimmer_lampe_1` | Idas Zimmer Lampe 1 | unavailable | Idas Zimmer |
+| `light.toilette_deckenleuchte` | Toilette Deckenleuchte | unavailable | Toilette |
 | `light.kuche` | Küche | unavailable | Küche |
-| `light.lena` | Licht | unavailable | Lenas Zimmer |
+| `light.lenas_zimmer_deckenleuchte` | Lenas Zimmer Deckenleuchte | unavailable | Lenas Zimmer |
 | `light.randlicht` | Randlicht | off | Bad |
-| `light.schlafzimmer_licht` | Licht | unavailable | Schlafzimmer |
-| `light.wiz_rgbw_tunable_22832c` | BR 2 | unavailable | Idas Zimmer |
-| `light.wiz_rgbw_tunable_22ffec` | BR 3 | unavailable | Idas Zimmer |
-| `light.wiz_rgbw_tunable_23011c` | WiZ RGBW Tunable 23011C | unavailable | Idas Zimmer |
-| `light.wiz_rgbw_tunable_ef0594` | Licht Gang 2 Gang 2 | on | Gang |
-| `light.wiz_rgbw_tunable_ef0718` | Licht Arbeitszimmer | unavailable | Büro |
-| `light.wiz_rgbw_tunable_ef30c2` | Licht Gang 1 Gang 1 | on | Gang |
-| `light.wiz_rgbww_tunable_c481c6` | Nachtisch Manuela Nachtischlampe Manuela | off | Schlafzimmer |
-| `light.wiz_rgbww_tunable_d1a407` | Nachtisch Manu | off | Schlafzimmer |
+| `light.schlafzimmer_deckenleuchte` | Schlafzimmer Deckenleuchte | unavailable | Schlafzimmer |
+| `light.idas_zimmer_lampe_2` | Idas Zimmer Lampe 2 | unavailable | Idas Zimmer |
+| `light.idas_zimmer_lampe_3` | Idas Zimmer Lampe 3 | unavailable | Idas Zimmer |
+| `light.idas_zimmer_lampe_4` | Idas Zimmer Lampe 4 | unavailable | Idas Zimmer |
+| `light.gang_lampe_2` | Gang Lampe 2 | on | Gang |
+| `light.arbeitszimmer_lampe` | Arbeitszimmer Lampe | unavailable | Büro |
+| `light.gang_lampe_1` | Gang Lampe 1 | on | Gang |
+| `light.schlafzimmer_nachttischlampe_manuela` | Schlafzimmer Nachttischlampe Manuela | off | Schlafzimmer |
+| `light.schlafzimmer_nachttischlampe_manuel` | Schlafzimmer Nachttischlampe Manuel | off | Schlafzimmer |
 | `light.wohnbereich` | Wohnbereich | on | Wohnzimmer |
 
 ## media_player (4)
@@ -578,7 +592,7 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 | `number.geschirrspuler_start_in_relativ` | Geschirrspüler Start in relativ | 0 | Küche |
 | `number.home_buttons_8b9583_schedule_wakeup` | Home Buttons 8B9583 Schedule wakeup | unknown | Wohnzimmer |
 | `number.home_buttons_8b9583_sensor_interval` | Home Buttons 8B9583 Sensor interval | 30 | Wohnzimmer |
-| `number.idas_zimmer_wiz_rgbw_tunable_228064_effekt_geschwindigkeit` | WiZ RGBW Tunable 228064 Effekt-Geschwindigkeit | unavailable | Idas Zimmer |
+| `number.idas_zimmer_lampe_1_effekt_geschwindigkeit` | Idas Zimmer Lampe 1 Effekt-Geschwindigkeit | unavailable | Idas Zimmer |
 | `number.rm_keller_alarm_volume` | Rauchmelder Alarmlautstärke | 75.0 | Heizungsraum |
 | `number.schlachtraum_3d_drucker_ausschalten_in` | 3D-Drucker Ausschalten in | 120 | Schlachtraum |
 | `number.schlachtraum_3d_drucker_stromschutz` | 3D-Drucker Stromschutz | 0 | Schlachtraum |
@@ -592,16 +606,16 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 | `number.waschraum_waschmaschine_stromschutz` | Waschmaschine Stromschutz | 0 | Waschraum |
 | `number.wassermelder_alarm_volume` | Wassermelder Alarmlautstärke | 75.0 | Bad |
 | `number.wassermelder_kuche_alarm_volume` | Wassermelder Alarmlautstärke | 75.0 | Küche |
-| `number.wiz_rgbw_tunable_22832c_effect_speed` | WiZ RGBW Tunable 22832C Effekt-Geschwindigkeit | unavailable | Idas Zimmer |
-| `number.wiz_rgbw_tunable_22ffec_effect_speed` | WiZ RGBW Tunable 22FFEC Effekt-Geschwindigkeit | unavailable | Idas Zimmer |
-| `number.wiz_rgbw_tunable_23011c_effekt_geschwindigkeit` | WiZ RGBW Tunable 23011C Effekt-Geschwindigkeit | unavailable | Idas Zimmer |
-| `number.wiz_rgbw_tunable_ef0594_effect_speed` | Licht Gang 2 Effekt-Geschwindigkeit | unavailable | Gang |
-| `number.wiz_rgbw_tunable_ef0718_effect_speed` | Licht Effekt-Geschwindigkeit | unavailable | Büro |
-| `number.wiz_rgbw_tunable_ef30c2_effect_speed` | Licht Gang 1 Effekt-Geschwindigkeit | unavailable | Gang |
-| `number.wiz_rgbww_tunable_c481c6_doppelkopfverhaltnis` | Nachtisch Manuela Doppelkopfverhältnis | unavailable | Schlafzimmer |
-| `number.wiz_rgbww_tunable_c481c6_effekt_geschwindigkeit` | Nachtisch Manuela Effekt-Geschwindigkeit | unavailable | Schlafzimmer |
-| `number.wiz_rgbww_tunable_d1a407_dual_head_ratio` | Nachttisch Manuel Doppelkopfverhältnis | unavailable | Schlafzimmer |
-| `number.wiz_rgbww_tunable_d1a407_effect_speed` | Nachttisch Manuel Effekt-Geschwindigkeit | unavailable | Schlafzimmer |
+| `number.idas_zimmer_lampe_2_effekt_geschwindigkeit` | Idas Zimmer Lampe 2 Effekt-Geschwindigkeit | unavailable | Idas Zimmer |
+| `number.idas_zimmer_lampe_3_effekt_geschwindigkeit` | Idas Zimmer Lampe 3 Effekt-Geschwindigkeit | unavailable | Idas Zimmer |
+| `number.idas_zimmer_lampe_4_effekt_geschwindigkeit` | Idas Zimmer Lampe 4 Effekt-Geschwindigkeit | unavailable | Idas Zimmer |
+| `number.gang_lampe_2_effekt_geschwindigkeit` | Gang Lampe 2 Effekt-Geschwindigkeit | unavailable | Gang |
+| `number.arbeitszimmer_lampe_effekt_geschwindigkeit` | Arbeitszimmer Lampe Effekt-Geschwindigkeit | unavailable | Büro |
+| `number.gang_lampe_1_effekt_geschwindigkeit` | Gang Lampe 1 Effekt-Geschwindigkeit | unavailable | Gang |
+| `number.schlafzimmer_nachttischlampe_manuela_doppelkopfverhaltnis` | Schlafzimmer Nachttischlampe Manuela Doppelkopfverhältnis | unavailable | Schlafzimmer |
+| `number.schlafzimmer_nachttischlampe_manuela_effekt_geschwindigkeit` | Schlafzimmer Nachttischlampe Manuela Effekt-Geschwindigkeit | unavailable | Schlafzimmer |
+| `number.schlafzimmer_nachttischlampe_manuel_doppelkopfverhaltnis` | Schlafzimmer Nachttischlampe Manuel Doppelkopfverhältnis | unavailable | Schlafzimmer |
+| `number.schlafzimmer_nachttischlampe_manuel_effekt_geschwindigkeit` | Schlafzimmer Nachttischlampe Manuel Effekt-Geschwindigkeit | unavailable | Schlafzimmer |
 | `number.workshop_rm_treppenhaus_alarm_volume` | Rauchmelder Alarmlautstärke | 75.0 | Dachgeschoss |
 
 ## person (3)
@@ -887,7 +901,7 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 | `sensor.hub_3_cd_lichtstarke` | Hub 3 CD Lichtstärke | 3 | Büro |
 | `sensor.hub_3_cd_luftfeuchtigkeit` | Hub 3 CD Luftfeuchtigkeit | 58 | Büro |
 | `sensor.hub_3_cd_temperatur` | Hub 3 CD Temperatur | 21 | Büro |
-| `sensor.idas_zimmer_wiz_rgbw_tunable_228064_leistung` | WiZ RGBW Tunable 228064 Leistung | unavailable | Idas Zimmer |
+| `sensor.idas_zimmer_lampe_1_leistung` | Idas Zimmer Lampe 1 Leistung | unavailable | Idas Zimmer |
 | `sensor.internetgatewaydevicev2_rainbowbridge_kib_s_received` | rainbowBridge Downloadgeschwindigkeit | 1274.43063470557 |  |
 | `sensor.internetgatewaydevicev2_rainbowbridge_kib_s_sent` | rainbowBridge Uploadgeschwindigkeit | 61.9665269954719 |  |
 | `sensor.kamera_stall_kalbebucht_callbackurl` | kamera-stall-kalbebucht Callback url |  | Stall |
@@ -1114,14 +1128,14 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 | `sensor.waze_14_1_ins_feuerwehrhaus` | Waze 14-1 ins Feuerwehrhaus | 0.0 | Outdoor |
 | `sensor.waze_manuel_ins_feuerwehrhaus` | Waze Manuel ins Feuerwehrhaus | 1.08333333333333 |  |
 | `sensor.waze_travel_time` | Waze 46-1 ins Feuerwehrhaus | 0.0 | Outdoor |
-| `sensor.wiz_rgbw_tunable_22832c_current_power` | WiZ RGBW Tunable 22832C Leistung | unavailable | Idas Zimmer |
-| `sensor.wiz_rgbw_tunable_22ffec_current_power` | WiZ RGBW Tunable 22FFEC Leistung | unavailable | Idas Zimmer |
-| `sensor.wiz_rgbw_tunable_23011c_leistung` | WiZ RGBW Tunable 23011C Leistung | unavailable | Idas Zimmer |
-| `sensor.wiz_rgbw_tunable_ef0594_current_power` | Licht Gang 2 Leistung | unknown | Gang |
-| `sensor.wiz_rgbw_tunable_ef0718_current_power` | Licht Leistung | unavailable | Büro |
-| `sensor.wiz_rgbw_tunable_ef30c2_current_power` | Licht Gang 1 Leistung | unknown | Gang |
-| `sensor.wiz_rgbww_tunable_c481c6_leistung` | Nachtisch Manuela Leistung | unknown | Schlafzimmer |
-| `sensor.wiz_rgbww_tunable_d1a407_current_power` | Nachttisch Manuel Leistung | unknown | Schlafzimmer |
+| `sensor.idas_zimmer_lampe_2_leistung` | Idas Zimmer Lampe 2 Leistung | unavailable | Idas Zimmer |
+| `sensor.idas_zimmer_lampe_3_leistung` | Idas Zimmer Lampe 3 Leistung | unavailable | Idas Zimmer |
+| `sensor.idas_zimmer_lampe_4_leistung` | Idas Zimmer Lampe 4 Leistung | unavailable | Idas Zimmer |
+| `sensor.gang_lampe_2_leistung` | Gang Lampe 2 Leistung | unknown | Gang |
+| `sensor.arbeitszimmer_lampe_leistung` | Arbeitszimmer Lampe Leistung | unavailable | Büro |
+| `sensor.gang_lampe_1_leistung` | Gang Lampe 1 Leistung | unknown | Gang |
+| `sensor.schlafzimmer_nachttischlampe_manuela_leistung` | Schlafzimmer Nachttischlampe Manuela Leistung | unknown | Schlafzimmer |
+| `sensor.schlafzimmer_nachttischlampe_manuel_leistung` | Schlafzimmer Nachttischlampe Manuel Leistung | unknown | Schlafzimmer |
 | `sensor.workshop_eaton_steckdose_powershare_outlet_1_beschreibung` | UPS Steckdose PowerShare Outlet 1 Beschreibung | PowerShare Outlet 1 | Gang |
 | `sensor.workshop_eaton_steckdose_powershare_outlet_2_beschreibung` | UPS Steckdose PowerShare Outlet 2 Beschreibung | PowerShare Outlet 2 | Gang |
 | `sensor.workshop_rm_treppenhaus_device_status` | Rauchmelder Gerätestatus | normal | Dachgeschoss |
@@ -1182,7 +1196,7 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 | `switch.buro_steckdose_schreibtisch_2_automatische_abschaltung_aktiviert` | Steckdose Schreibtisch 2 Automatische Abschaltung aktiviert | off | Büro |
 | `switch.buro_steckdose_schreibtisch_2_automatisches_update_aktiviert` | Steckdose Schreibtisch 2 Automatisches Update aktiviert | on | Büro |
 | `switch.buro_steckdose_schreibtisch_2_led` | Steckdose Schreibtisch 2 LED | on | Büro |
-| `switch.c200_internet_access` | Tapo-C200 Internetzugang | unavailable | Outdoor |
+| `switch.tapo_c200_internetzugang` | Tapo C200 (Netzwerk) Internetzugang | unavailable | Outdoor |
 | `switch.chromecast_internet_access` | Chromecast Internet Access | unavailable |  |
 | `switch.cmf_by_nothing_phone_2_pro_internet_access` | nothing-for-triantium Internetzugang | on |  |
 | `switch.drucker_keller_internet_access` | drucker-keller Internetzugang | on |  |
@@ -1244,16 +1258,16 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 | `switch.minint_c864t62_internet_access` | minint-c864t62 ODIN Internet Access | unavailable |  |
 | `switch.nas_internet_access` | nas Internetzugang | on |  |
 | `switch.nbtm_internet_access` | NBTM Internetzugang | unavailable |  |
-| `switch.nomi_ipc_s21fe_internet_access` | NOMI-IPC-S21FE-7F85 Internetzugang | on | Stall |
+| `switch.stall_kamera_internetzugang` | Stall Kamera (Netzwerk) Internetzugang | on | Stall |
 | `switch.octopi_internet_access` | octopi Internetzugang | unavailable |  |
-| `switch.p115_internet_access` | P115 Internetzugang | on |  |
-| `switch.p115_internet_access_2` | P115 Internetzugang | on |  |
-| `switch.p115_internet_access_3` | P115 Internetzugang | on | Büro |
-| `switch.p115_internet_access_4` | P115 Internetzugang | on |  |
-| `switch.p115_internet_access_5` | P115 Internetzugang | on | Büro |
-| `switch.p115_internet_access_6` | P115 Internetzugang | on | Büro |
-| `switch.p115_internet_access_7` | P115 Internetzugang | on |  |
-| `switch.p115_internet_access_8` | Gefriertruhe Internetzugang | on | Speiß |
+| `switch.waschmaschine_keller_internetzugang` | Waschmaschine Keller (Netzwerk) Internetzugang | on |  |
+| `switch.trockner_internetzugang` | Trockner (Netzwerk) Internetzugang | on |  |
+| `switch.server_internetzugang` | Server (Netzwerk) Internetzugang | on | Büro |
+| `switch.waschmaschine_bad_internetzugang` | Waschmaschine Bad (Netzwerk) Internetzugang | on |  |
+| `switch.steckdose_schreibtisch_1_internetzugang` | Steckdose Schreibtisch 1 (Netzwerk) Internetzugang | on | Büro |
+| `switch.steckdose_schreibtisch_2_internetzugang` | Steckdose Schreibtisch 2 (Netzwerk) Internetzugang | on | Büro |
+| `switch.druck_3d_internetzugang` | 3D-Drucker (Netzwerk) Internetzugang | on |  |
+| `switch.gefriertruhe_internetzugang` | Gefriertruhe (Netzwerk) Internetzugang | on | Speiß |
 | `switch.pc_192_168_19_106_internetzugang` | iPhone Internetzugang | on |  |
 | `switch.pc_50_e6_36_ec_04_cb_internet_access` | PC-50-E6-36-EC-04-CB Internetzugang | unavailable |  |
 | `switch.prusa_tapo_smart_plug_internet_access` | Prusa TP-Prusa Internet Access | unavailable |  |
@@ -1288,7 +1302,7 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 | `switch.stromversorgung_schreibtisch_internet_access` | Stromversorgung Schreibtisch Internet Access | on | Wohnzimmer |
 | `switch.tl_sg605e_internet_access` | TL-SG605E Internetzugang | on |  |
 | `switch.toniebox_internetzugang` | Toniebox Internetzugang | unavailable |  |
-| `switch.tp_schreibtisch_internet_access` | Außenbeleuchtung Internetzugang | unavailable | Outdoor |
+| `switch.aussenbeleuchtung_internetzugang` | Außenbeleuchtung Internetzugang | unavailable | Outdoor |
 | `switch.tv_grundig_internet_access` | tv-grundig Internetzugang | unavailable |  |
 | `switch.u11_internetzugang` | U12 Internetzugang | on |  |
 | `switch.velux_gateway_internet_access` | VELUX-Gateway Internetzugang | on |  |
@@ -1301,13 +1315,13 @@ Vollständige Entitätenliste der laufenden Home-Assistant-Instanz (Momentaufnah
 | `switch.waschraum_waschmaschine_automatisches_update_aktiviert` | Waschmaschine Automatisches Update aktiviert | on | Waschraum |
 | `switch.waschraum_waschmaschine_led` | Waschmaschine LED | on | Waschraum |
 | `switch.wd114_internet_access` | sa180 Internetzugang | on |  |
-| `switch.wiz_228064_internet_access` | wiz-228064 Internetzugang | on | Schlafzimmer |
-| `switch.wiz_22832c_internet_access` | wiz-22832c Internetzugang | on | Schlafzimmer |
-| `switch.wiz_22ffec_internet_access` | wiz-22ffec Internetzugang | on | Schlafzimmer |
-| `switch.wiz_23011c_internet_access` | wiz-23011c Internetzugang | on | Schlafzimmer |
-| `switch.wiz_c481c6_internet_access` | Nachtisch Manuela Internetzugang | on | Schlafzimmer |
-| `switch.wiz_d1a407_internet_access` | Nachttisch Manuel Internetzugang | on | Schlafzimmer |
-| `switch.wiz_ef0718_internet_access` | wiz-ef0718 Internetzugang | on |  |
+| `switch.idas_zimmer_lampe_1_internetzugang` | Idas Zimmer Lampe 1 (Netzwerk) Internetzugang | on | Schlafzimmer |
+| `switch.idas_zimmer_lampe_2_internetzugang` | Idas Zimmer Lampe 2 (Netzwerk) Internetzugang | on | Schlafzimmer |
+| `switch.idas_zimmer_lampe_3_internetzugang` | Idas Zimmer Lampe 3 (Netzwerk) Internetzugang | on | Schlafzimmer |
+| `switch.idas_zimmer_lampe_4_internetzugang` | Idas Zimmer Lampe 4 (Netzwerk) Internetzugang | on | Schlafzimmer |
+| `switch.schlafzimmer_nachttischlampe_manuela_internetzugang` | Schlafzimmer Nachttischlampe Manuela (Netzwerk) Internetzugang | on | Schlafzimmer |
+| `switch.schlafzimmer_nachttischlampe_manuel_internetzugang` | Schlafzimmer Nachttischlampe Manuel (Netzwerk) Internetzugang | on | Schlafzimmer |
+| `switch.arbeitszimmer_lampe_internetzugang` | Arbeitszimmer Lampe (Netzwerk) Internetzugang | on |  |
 | `switch.workshop_rm_treppenhaus_led_light` | Rauchmelder LED-Anzeige | on | Dachgeschoss |
 
 ## text (7)
