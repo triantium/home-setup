@@ -161,7 +161,7 @@ Gesamt: 92 Einträge (76 geladen, 16 nicht geladen).
 
 ## Automationen
 
-Gesamt: 36 (27 an, 8 aus, 1 nicht verfügbar).
+Gesamt: 37 (29 an, 7 aus, 1 nicht verfügbar, Stand nach dieser Änderung).
 
 **Kurz erklärt:** Eine Automation ist eine automatische Regel nach dem Muster: „Wenn etwas passiert, dann macht Home Assistant etwas.“
 **Status:** „An“ = Regel ist aktiv. „Aus“ = Regel ist vorhanden, läuft aber gerade nicht automatisch. „Nicht verfügbar“ = Home Assistant kann die Regel aktuell nicht ausführen (z. B. fehlendes Gerät/Entität).
@@ -243,11 +243,19 @@ Diese Regeln zeigen Manus Arbeitsstatus über farbige Status-Lichter an. Auslös
 
 ### Haushalt und 3D-Drucker
 
+Für Trockner und beide Waschmaschinen gibt es jetzt einfache Status-Anzeigen:
+- `binary_sensor.trockner_lauft` („Trockner läuft“)
+- `binary_sensor.waschmaschine_keller_lauft` („Waschmaschine Keller läuft“)
+- `binary_sensor.waschmaschine_bad_lauft` („Waschmaschine Bad läuft“)
+
+Die Automationen schalten diese Status automatisch auf „läuft/nicht laufend“ (über interne Helfer).
+
 | Automation | Entity-ID | Status | Was sie macht (einfach erklärt) |
 |---|---|---|---|
-| Trockner arbeitet | `automation.trockner_arbeitet` | aus | Erkennt anhand des Stromverbrauchs, wann der Trockner startet/fertig ist (Blueprint). Benachrichtigungsaktionen sind derzeit deaktiviert. |
-| Waschmaschine arbeitet | `automation.waschmaschine_arbeitet` | aus | Erkennt anhand des Stromverbrauchs Start und Ende der Waschmaschine (Blueprint). Beim Start/Ende sind Benachrichtigungen vorgesehen (Telegram-Aktion deaktiviert, persistente Benachrichtigung konfiguriert). |
-| Waschmaschinen und Trockner Update | `automation.waschmaschinen_und_trockner_update` | nicht verfügbar | Soll bei Zustandsänderungen der Waschmaschinen-/Trockner-Schalter eine Telegram-Nachricht senden. Aktuell nicht verfügbar; die Nachricht ist noch allgemein formuliert („Waschmaschine tat irgendetwas“). |
+| Trockner arbeitet | `automation.trockner_arbeitet` | an | Erkennt anhand des Stromverbrauchs des Trockners, wann ein Programm startet/fertig ist (Blueprint). Setzt zusätzlich `binary_sensor.trockner_lauft` auf „läuft“ bzw. „nicht laufend“. Telegram-Benachrichtigungen sind weiterhin deaktiviert. |
+| Waschmaschine Keller arbeitet | `automation.waschmaschine_arbeitet` | an | Erkennt anhand des Stromverbrauchs der Keller-Waschmaschine Start und Ende (Blueprint). Setzt zusätzlich `binary_sensor.waschmaschine_keller_lauft` auf „läuft“ bzw. „nicht laufend“. Telegram ist deaktiviert, persistente Benachrichtigung bleibt aktiv. |
+| Waschmaschine Bad arbeitet | `automation.waschmaschine_bad_arbeitet` | an | Überwacht den Stromverbrauch der Bad-Waschmaschine: bei >30 W für 2 Minuten gilt sie als „läuft“, bei <10 W für 5 Minuten als „nicht laufend“. Setzt `binary_sensor.waschmaschine_bad_lauft`. |
+| Maschinen fertig | `automation.maschinen_fertig` | an | Wenn Trockner, Waschmaschine Keller oder Waschmaschine Bad von „läuft“ auf „nicht laufend“ wechselt, sendet Home Assistant eine Telegram-Nachricht und erstellt zusätzlich eine dauerhafte Benachrichtigung in Home Assistant. |
 | Octoprint ist fertig | `automation.octoprint_ist_fertig` | aus | Wenn der 3D-Druck aufhört zu drucken, sagt der Sprachassistent, dass der Drucker abgeräumt werden möchte. |
 | Octoprint läuft länger nicht mehr | `automation.octoprint_lauft_langer_nicht_mehr` | aus | Wenn der 3D-Drucker seit 1 Stunde nicht mehr druckt: Sprachansage zum Abräumen und zusätzlich wird der Heizmodus des Drucker-Geräts ausgeschaltet. |
 
