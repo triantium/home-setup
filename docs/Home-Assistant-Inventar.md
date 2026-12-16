@@ -163,44 +163,93 @@ Gesamt: 92 Einträge (76 geladen, 16 nicht geladen).
 
 Gesamt: 36 (27 an, 8 aus, 1 nicht verfügbar).
 
-| Automation | Entity-ID | Status | Modus | Trigger | Aktionen (Auszug) | Beschreibung |
-|---|---|---|---|---|---|---|
-| Home Button Nachtlicht ein | `automation.adends` | on | single | mqtt | scene.turn_on |  |
-| Arbeitsstart | `automation.arbeitsstart` | on | single | mqtt | scene.turn_on |  |
-| Bad Offen | `automation.bad_offen` | on | single | state | repeat |  |
-| Büro verlassen | `automation.buro_verlassen` | on | single | motion.cleared | climate.set_temperature, light.turn_off |  |
-| Button Off | `automation.button_off` | on | single | mqtt, mqtt, mqtt | scene.turn_on |  |
-| Dekolichter um 23:30 aus  | `automation.dekolichter_um_23_30_aus` | on | single | time | type |  |
-| Dekolichter um 4:45 ein | `automation.dekolichter_um_4_45_ein` | on | single | time | type |  |
-| Divera alarm Light On | `automation.divera_alarm_light_on` | off | single |  |  |  |
-| Gang besetzt | `automation.gang_besetzt` | on | single | device | choose |  |
-| Gang unbesetzt | `automation.gang_unbesetzt` | on | single | device | scene.turn_on |  |
-| Home Button Gang Licht an | `automation.home_button_gang_licht_an` | on | single | mqtt | scene.turn_on |  |
-| Home Button Gang Licht aus | `automation.home_button_gang_licht_aus` | on | single | mqtt | scene.turn_on |  |
-| Home Button Gang Nachtlicht | `automation.home_button_gang_nachtlicht` | on | single | mqtt | scene.turn_on |  |
-| Home Button Küche Aus | `automation.home_button_kuche_aus` | on | single | mqtt | scene.turn_on |  |
-| Home Button Küche Nachtlicht | `automation.home_button_kuche_nachtlicht` | on | single | mqtt | scene.turn_on |  |
-| Manuela kommt nach Hause | `automation.homekomming` | off | single | state | assist_satellite.announce |  |
-| Im Büro | `automation.im_buro` | on | single | motion.detected | climate.set_temperature |  |
-| Home Button Küche Licht an | `automation.kuche_home_butten_button_kuche_einfach` | on | single | mqtt | scene.turn_on |  |
-| Lena kommt nach Hause | `automation.lena_kommt_nach_hause` | off | single | state | assist_satellite.announce |  |
-| Manu Beschäftigt | `automation.manu_beschaftigt` | on | single | state | light.turn_on |  |
-| Manu Bitte nicht stören | `automation.manu_bitte_nicht_storen` | on | single | state | light.turn_on |  |
-| Manu Frei | `automation.manu_frei` | on | single | state | light.turn_on |  |
-| Manu Off Work | `automation.manu_off_work` | on | single | state | light.turn_off |  |
-| Manu On Call | `automation.manu_on_call` | on | single | state | light.turn_on |  |
-| Manu Pause | `automation.manu_pause` | on | single | state | light.turn_on |  |
-| Manuel ist zuhause | `automation.manuel_ist_zuhause` | off | single | zone | assist_satellite.announce |  |
-| Octoprint ist fertig | `automation.octoprint_ist_fertig` | off | single | state | assist_satellite.announce |  |
-| Octoprint läuft länger nicht mehr | `automation.octoprint_lauft_langer_nicht_mehr` | off | single | state | assist_satellite.announce, device_id |  |
-| Rauchmelder | `automation.rauchmelder` | on | single | device, device, device, device | light.turn_on, scene.turn_on, scene.turn_on, scene.turn_on |  |
-| Schlafzimmer offen | `automation.schlafzimmer_offen` | on | single | device | repeat |  |
-| Sonnenaufgang | `automation.sonnenaufgang` | on | single | sun | type |  |
-| Sonnenuntergang | `automation.sonnenuntergang` | on | single | sun | light.turn_on |  |
-| Standard Szene | `automation.standard_szene` | on | single | mqtt | scene.turn_on |  |
-| Trockner arbeitet | `automation.trockner_arbeitet` | off | single |  |  |  |
-| Waschmaschine arbeitet | `automation.waschmaschine_arbeitet` | off | single |  |  |  |
-| Waschmaschinen und Trockner Update | `automation.waschmaschinen_und_trockner_update` | unavailable | single | device, device, device | notify.send_message |  |
+**Kurz erklärt:** Eine Automation ist eine automatische Regel nach dem Muster: „Wenn etwas passiert, dann macht Home Assistant etwas.“
+**Status:** „An“ = Regel ist aktiv. „Aus“ = Regel ist vorhanden, läuft aber gerade nicht automatisch. „Nicht verfügbar“ = Home Assistant kann die Regel aktuell nicht ausführen (z. B. fehlendes Gerät/Entität).
+
+### Home-Button (schnelle Szenen per Taste)
+
+Diese Automationen reagieren auf einen MQTT-Home-Button (`Home Buttons 8B9583`). Je nach Taste/Druckart wird eine passende Szene geschaltet.
+
+| Automation | Entity-ID | Status | Was sie macht (einfach erklärt) |
+|---|---|---|---|
+| Home Button Nachtlicht ein | `automation.adends` | an | Taste 2: Schaltet die Szene „Ruhe“ ein (sanftes Nachtlicht), mit 30 Sekunden Übergang. |
+| Standard Szene | `automation.standard_szene` | an | Taste 1: Schaltet die normale Alltagsbeleuchtung („Standard“-Szene). |
+| Arbeitsstart | `automation.arbeitsstart` | an | Taste 6: Schaltet die Szene „Arbeitsstart“ für den Arbeitsplatz. |
+| Button Off | `automation.button_off` | an | Taste 3 oder Doppelklick auf Taste 1 oder 2: Schaltet die Szene „Off“ (Lichter aus). |
+| Home Button Küche Licht an | `automation.kuche_home_butten_button_kuche_einfach` | an | Taste 4: Schaltet das normale Küchenlicht ein. |
+| Home Button Küche Aus | `automation.home_button_kuche_aus` | an | Taste 4 doppelt: Schaltet das Küchenlicht aus. |
+| Home Button Küche Nachtlicht | `automation.home_button_kuche_nachtlicht` | an | Taste 4 dreifach: Schaltet ein gedimmtes Küchen-Nachtlicht ein. |
+| Home Button Gang Licht an | `automation.home_button_gang_licht_an` | an | Taste 5: Schaltet das normale Ganglicht ein. |
+| Home Button Gang Licht aus | `automation.home_button_gang_licht_aus` | an | Taste 5 doppelt: Schaltet das Ganglicht aus. |
+| Home Button Gang Nachtlicht | `automation.home_button_gang_nachtlicht` | an | Taste 5 dreifach: Schaltet das Gang-Nachtlicht ein. |
+
+### Licht & Bewegung im Gang
+
+| Automation | Entity-ID | Status | Was sie macht (einfach erklärt) |
+|---|---|---|---|
+| Gang besetzt | `automation.gang_besetzt` | an | Wenn im Gang Bewegung erkannt wird: nachts (21:30–06:30) geht das Nachtlicht an, sonst das normale Ganglicht. |
+| Gang unbesetzt | `automation.gang_unbesetzt` | an | Wenn im Gang keine Bewegung mehr erkannt wird, wird das Ganglicht ausgeschaltet. |
+
+### Büro: Heizung und Licht
+
+| Automation | Entity-ID | Status | Was sie macht (einfach erklärt) |
+|---|---|---|---|
+| Im Büro | `automation.im_buro` | an | Wenn im Büro 10 Minuten Bewegung erkannt wird, stellt Home Assistant die Arbeitszimmer-Heizung auf 20 °C. |
+| Büro verlassen | `automation.buro_verlassen` | an | Wenn im Büro 45 Minuten keine Bewegung mehr erkannt wird, wird die Heizung auf 8 °C runtergestellt und die Arbeitszimmer-Lampe ausgeschaltet. |
+
+### Fenster-Erinnerungen
+
+| Automation | Entity-ID | Status | Was sie macht (einfach erklärt) |
+|---|---|---|---|
+| Bad Offen | `automation.bad_offen` | an | Wenn das Badfenster 30 Minuten offen ist, sagt der Sprachassistent alle 5 Minuten: „Bad Fenster ist offen“ – solange, bis das Fenster wieder zu ist. |
+| Schlafzimmer offen | `automation.schlafzimmer_offen` | an | Wenn das Schlafzimmerfenster 30 Minuten offen ist, sagt der Sprachassistent alle 5 Minuten: „Schlafzimmer Fenster ist offen“ – solange, bis es wieder zu ist. |
+
+### Deko-Lichter nach Zeit und Sonne
+
+| Automation | Entity-ID | Status | Was sie macht (einfach erklärt) |
+|---|---|---|---|
+| Dekolichter um 4:45 ein | `automation.dekolichter_um_4_45_ein` | an | Schaltet täglich um 04:45 Uhr das Deko-Licht und die Wohnzimmer-Deko-Steckdose ein. |
+| Dekolichter um 23:30 aus  | `automation.dekolichter_um_23_30_aus` | an | Schaltet täglich um 23:30 Uhr das Deko-Licht und die Wohnzimmer-Deko-Steckdose aus. |
+| Sonnenuntergang | `automation.sonnenuntergang` | an | Bei Sonnenuntergang schaltet Home Assistant das Außen-/Deko-Licht (`light.h6810`) und die Wohnzimmer-Deko ein. |
+| Sonnenaufgang | `automation.sonnenaufgang` | an | 10 Minuten nach Sonnenaufgang werden Deko-Licht und Wohnzimmer-Deko wieder ausgeschaltet. |
+
+### Anwesenheit und Sprachansagen
+
+| Automation | Entity-ID | Status | Was sie macht (einfach erklärt) |
+|---|---|---|---|
+| Manuela kommt nach Hause | `automation.homekomming` | aus | Wenn Manuelas Handy 30 Sekunden als „zu Hause“ erkannt wird, sagt der Sprachassistent: „Manuela ist zuhause“. |
+| Lena kommt nach Hause | `automation.lena_kommt_nach_hause` | aus | Wenn Lenas Handy 30 Sekunden als „zu Hause“ erkannt wird, sagt der Sprachassistent: „Lena ist zuhause“. |
+| Manuel ist zuhause | `automation.manuel_ist_zuhause` | aus | Wenn Manuel die Home-Zone betritt, sagt der Sprachassistent: „Manuel ist zuhause“. |
+
+### Arbeitsstatus-Anzeige (Status-Licht)
+
+Diese Regeln zeigen Manus Arbeitsstatus über farbige Status-Lichter an. Auslöser ist die Auswahl `input_select.work_status`.
+
+| Automation | Entity-ID | Status | Was sie macht (einfach erklärt) |
+|---|---|---|---|
+| Manu Frei | `automation.manu_frei` | an | Status „Frei“: Status-Lichter leuchten gedimmt grün. |
+| Manu Beschäftigt | `automation.manu_beschaftigt` | an | Status „Beschäftigt“: Status-Lichter leuchten gedimmt rot. |
+| Manu Bitte nicht stören | `automation.manu_bitte_nicht_storen` | an | Status „DND“ (nicht stören): Status-Lichter leuchten gedimmt gelb. |
+| Manu On Call | `automation.manu_on_call` | an | Status „On Call“ (im Anruf/Bereitschaft): Status-Lichter leuchten gedimmt lila. |
+| Manu Pause | `automation.manu_pause` | an | Status „Pause“: Status-Lichter leuchten gedimmt blau. |
+| Manu Off Work | `automation.manu_off_work` | an | Status „Off Work“ (Feierabend): Status-Lichter werden ausgeschaltet. |
+
+### Alarm und Sicherheit
+
+| Automation | Entity-ID | Status | Was sie macht (einfach erklärt) |
+|---|---|---|---|
+| Divera alarm Light On | `automation.divera_alarm_light_on` | aus | Bei Feuerwehr-Alarm (Divera): speichert erst den aktuellen Lichtzustand, schaltet dann Alarm-Lichter auf 100 % hell, sagt den Alarmtext über den Sprachassistenten an, wartet 3 Minuten und stellt danach den vorherigen Lichtzustand langsam wieder her. |
+| Rauchmelder | `automation.rauchmelder` | nicht verfügbar | Wenn ein Rauchmelder auslöst: schaltet Alarm-Lichter hell weiß und aktiviert zusätzlich Gang-, Küchen- und Standard-Szene zur Orientierung. Aktuell nicht verfügbar (Gerät/Entität fehlt oder ist nicht bereit). |
+
+### Haushalt und 3D-Drucker
+
+| Automation | Entity-ID | Status | Was sie macht (einfach erklärt) |
+|---|---|---|---|
+| Trockner arbeitet | `automation.trockner_arbeitet` | aus | Erkennt anhand des Stromverbrauchs, wann der Trockner startet/fertig ist (Blueprint). Benachrichtigungsaktionen sind derzeit deaktiviert. |
+| Waschmaschine arbeitet | `automation.waschmaschine_arbeitet` | aus | Erkennt anhand des Stromverbrauchs Start und Ende der Waschmaschine (Blueprint). Beim Start/Ende sind Benachrichtigungen vorgesehen (Telegram-Aktion deaktiviert, persistente Benachrichtigung konfiguriert). |
+| Waschmaschinen und Trockner Update | `automation.waschmaschinen_und_trockner_update` | nicht verfügbar | Soll bei Zustandsänderungen der Waschmaschinen-/Trockner-Schalter eine Telegram-Nachricht senden. Aktuell nicht verfügbar; die Nachricht ist noch allgemein formuliert („Waschmaschine tat irgendetwas“). |
+| Octoprint ist fertig | `automation.octoprint_ist_fertig` | aus | Wenn der 3D-Druck aufhört zu drucken, sagt der Sprachassistent, dass der Drucker abgeräumt werden möchte. |
+| Octoprint läuft länger nicht mehr | `automation.octoprint_lauft_langer_nicht_mehr` | aus | Wenn der 3D-Drucker seit 1 Stunde nicht mehr druckt: Sprachansage zum Abräumen und zusätzlich wird der Heizmodus des Drucker-Geräts ausgeschaltet. |
 
 ## Hinweise
 
