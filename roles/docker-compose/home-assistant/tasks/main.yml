@@ -8,6 +8,13 @@
     - "/opt/{{domain}}/home-assistant/autorestic"
     - "/opt/{{domain}}/home-assistant/autorestic/cron"
     - "/opt/{{domain}}/home-assistant/ha-mcp-data"
+    - "/opt/{{domain}}/home-assistant/www/floorplan"
+
+- name: Copy floorplan background to www
+  ansible.builtin.copy:
+    src: www/floorplan/obergeschoss.svg
+    dest: "/opt/{{domain}}/home-assistant/www/floorplan/obergeschoss.svg"
+    mode: "0644"
 
 
 
