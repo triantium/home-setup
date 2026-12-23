@@ -6,6 +6,7 @@ webroot:        /var/www/{{domain_name}}/public
 # certificate from Let's Encrypt in addition to the apex domain.
 subdomain_vhosts:
   - myndir.triantium.de
+  - hjem.triantium.de
 
 aliase:
   - triantium.ddns.net
@@ -17,3 +18,4 @@ aliase:
   - git.triantium.ddns.net
   - mqtt.triantium.ddns.net
   - myndir.triantium.de
+  - hjem.triantium.de

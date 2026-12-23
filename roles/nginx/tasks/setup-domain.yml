@@ -53,12 +53,12 @@
     # SSL on a non standard port (8123): a leftover "listen ... ssl" without a
     # certificate is a hard error, while a missing port is not.
     - name: Comment out SSL related directives in site configuration
-      command: sed -i -r 's/(listen [^#]*[^#[:space:]]) (ssl[^#]*)/\1 ;#\2/g; s/(ssl_(certificate|certificate_key|trusted_certificate) )/#;#\1/g' /etc/nginx/sites-available/{{item}}.conf
+      command: sed -i -r 's/(listen [^#]*[^#[:space:]]) (ssl[^#]*)/\1 ;#\2/g; s/^[[:space:]]*(ssl_[A-Za-z_]+)/#;#\1/g' /etc/nginx/sites-available/{{item}}.conf
       when: certificate_missing
       loop: "{{aliase}}"
 
     - name: Comment out SSL related directives in main nginx configuration
-      command: sed -i -r 's/(listen [^#]*[^#[:space:]]) (ssl[^#]*)/\1 ;#\2/g; s/(ssl_(certificate|certificate_key|trusted_certificate) )/#;#\1/g' /etc/nginx/nginx.conf
+      command: sed -i -r 's/(listen [^#]*[^#[:space:]]) (ssl[^#]*)/\1 ;#\2/g; s/^[[:space:]]*(ssl_[A-Za-z_]+)/#;#\1/g' /etc/nginx/nginx.conf
       when: certificate_missing
 
     - name: Validate nginx configuration before reload
