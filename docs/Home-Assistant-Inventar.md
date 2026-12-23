@@ -161,7 +161,7 @@ Gesamt: 92 Einträge (76 geladen, 16 nicht geladen).
 
 ## Automationen
 
-Gesamt: 37 (29 an, 7 aus, 1 nicht verfügbar, Stand nach dieser Änderung).
+Gesamt: 36 (28 an, 7 aus, 1 nicht verfügbar, Stand nach dieser Änderung).
 
 **Kurz erklärt:** Eine Automation ist eine automatische Regel nach dem Muster: „Wenn etwas passiert, dann macht Home Assistant etwas.“
 **Status:** „An“ = Regel ist aktiv. „Aus“ = Regel ist vorhanden, läuft aber gerade nicht automatisch. „Nicht verfügbar“ = Home Assistant kann die Regel aktuell nicht ausführen (z. B. fehlendes Gerät/Entität).
@@ -201,8 +201,7 @@ Diese Automationen reagieren auf einen MQTT-Home-Button (`Home Buttons 8B9583`).
 
 | Automation | Entity-ID | Status | Was sie macht (einfach erklärt) |
 |---|---|---|---|
-| Bad Offen | `automation.bad_offen` | an | Wenn das Badfenster 30 Minuten offen ist, sagt der Sprachassistent alle 5 Minuten: „Bad Fenster ist offen“ – solange, bis das Fenster wieder zu ist. |
-| Schlafzimmer offen | `automation.schlafzimmer_offen` | an | Wenn das Schlafzimmerfenster 30 Minuten offen ist, sagt der Sprachassistent alle 5 Minuten: „Schlafzimmer Fenster ist offen“ – solange, bis es wieder zu ist. |
+| Fenster offen Erinnerung | `automation.fenster_offen_erinnerung` | an | Wenn ein Fenster (Bad, Schlafzimmer oder Lenas Zimmer) 30 Minuten offen ist, prüft Home Assistant danach alle 10 Minuten, ob es noch offen ist. Solange es offen ist und die Luftfeuchtigkeit im jeweiligen Raum unter 60 % liegt, sagt der Sprachassistent eine Erinnerung mit Raumname und aktueller Luftfeuchtigkeit. |
 
 ### Deko-Lichter nach Zeit und Sonne
 
