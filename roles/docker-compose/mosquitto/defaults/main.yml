@@ -18,3 +18,5 @@ mosquitto_users:
     password: "{{ lookup('community.general.passwordstore', 'hosts/{{ ansible_facts.hostname }}/services/mosquitto/{{ domain }}/triantium', missing='create') }}"
   - username: "meshtastic"
     password: "{{ lookup('community.general.passwordstore', 'hosts/{{ ansible_facts.hostname }}/services/mosquitto/{{ domain }}/meshtastic', missing='create') }}"
+  - username: "teams"
+    password: "{{ lookup('community.general.passwordstore', 'hosts/{{ ansible_facts.hostname }}/services/mosquitto/{{ domain }}/teams', missing='create') }}"
