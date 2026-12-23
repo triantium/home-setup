@@ -21,6 +21,20 @@
       loop: "{{aliase}}"
       register: copied_site_configs
 
+    - name: Copy main nginx configuration
+      ansible.builtin.copy:
+        src: nginx.conf
+        dest: /etc/nginx/nginx.conf
+        backup: yes
+      register: copied_nginx_conf
+
+    - name: Copy nginx configuration extensions
+      ansible.builtin.copy:
+        src: nginxconfig.io
+        dest: /etc/nginx/
+        backup: yes
+      register: copied_nginxconfig_io
+
     - name: make site available
       file:
         src: /etc/nginx/sites-available/{{domain_name}}.conf
@@ -38,10 +52,14 @@
     # rather than on the port number matters because this repository also serves
     # SSL on a non standard port (8123): a leftover "listen ... ssl" without a
     # certificate is a hard error, while a missing port is not.
-    - name: Comment out SSL related directives in configuration
+    - name: Comment out SSL related directives in site configuration
       command: sed -i -r 's/(listen [^#]*[^#[:space:]]) (ssl[^#]*)/\1 ;#\2/g; s/(ssl_(certificate|certificate_key|trusted_certificate) )/#;#\1/g' /etc/nginx/sites-available/{{item}}.conf
       when: certificate_missing
       loop: "{{aliase}}"
+
+    - name: Comment out SSL related directives in main nginx configuration
+      command: sed -i -r 's/(listen [^#]*[^#[:space:]]) (ssl[^#]*)/\1 ;#\2/g; s/(ssl_(certificate|certificate_key|trusted_certificate) )/#;#\1/g' /etc/nginx/nginx.conf
+      when: certificate_missing
 
     - name: Validate nginx configuration before reload
       command: nginx -t
@@ -78,10 +96,14 @@
       loop: "{{ subdomain_vhosts | default([]) }}"
       when: certificate_missing
 
-    - name: Uncomment out SSL related directives in configuration
+    - name: Uncomment out SSL related directives in site configuration
       command: sed -i -r 's/#?;#//g' /etc/nginx/sites-available/{{item}}.conf
       when: certificate_missing
       loop: "{{aliase}}"
+
+    - name: Uncomment out SSL related directives in main nginx configuration
+      command: sed -i -r 's/#?;#//g' /etc/nginx/nginx.conf
+      when: certificate_missing
 
     - name: Validate nginx configuration before final reload
       command: nginx -t
@@ -102,6 +124,13 @@
       loop: "{{ copied_site_configs.results | default([]) }}"
       when: item.backup_file is defined
 
+    - name: Restore previous main nginx configuration
+      copy:
+        src: "{{ copied_nginx_conf.backup_file }}"
+        dest: /etc/nginx/nginx.conf
+        remote_src: yes
+      when: copied_nginx_conf.backup_file is defined
+
     - name: Remove enabled nginx site symlink
       file:
         path: /etc/nginx/sites-enabled/{{domain_name}}.conf
@@ -111,6 +140,12 @@
       command: nginx -t
       changed_when: false
 
+    - name: Reload nginx after rollback
+      service:
+        name: nginx
+        state: reloaded
+        enabled: yes
+
     - name: Fail because nginx configuration was invalid and changes were reverted
       fail:
-        msg: "Invalid nginx configuration detected. Changes were reverted and nginx was not reloaded."
+        msg: "Invalid nginx configuration detected. Changes were reverted and nginx was reloaded with the previous configuration."
