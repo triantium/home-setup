@@ -13,6 +13,9 @@ repos:
       rev: v5.0.0
       hooks:
         -   id: check-yaml
+            # Vendored agent skills: examples.yaml is deliberately a
+            # multi-document YAML stream, so skip this directory.
+            exclude: ^\.agents/skills/
         -   id: end-of-file-fixer
         -   id: trailing-whitespace
   - repo: https://github.com/gitleaks/gitleaks
