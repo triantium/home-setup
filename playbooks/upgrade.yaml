@@ -1,6 +1,6 @@
 - hosts:
    - pi
-   - divera
+   #- divera
    - netcup
   tasks:
     - name: Upgrade all repositories
